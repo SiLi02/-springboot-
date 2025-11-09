@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.web.mapper.PileFaultReportMapper">
+
+
+    <select id="selectRespList" resultType="com.web.domain.Resp.PileFaultReportResp">
+        select
+            t1.`id`,
+            t1.`pile_id`,
+            t1.`reporter_name`,
+            t1.`contact_phone`,
+            t1.`fault_description`,
+            t1.`report_time`,
+            t1.`status`,
+            t1.`process_result`,
+            t1.`process_time`
+        from pile_fault_report t1
+         <where>
+            <if test="req.id != null">
+                and t1.id = #{req.id}
+            </if>
+            <if test="req.pileId != null">
+                and t1.pile_id = #{req.pileId}
+            </if>
+            <if test="req.reporterName != null and req.reporterName != ''">
+                 and t1.reporter_name like concat('%', #{req.reporterName}, '%')
+            </if>
+            <if test="req.contactPhone != null and req.contactPhone != ''">
+                 and t1.contact_phone like concat('%', #{req.contactPhone}, '%')
+            </if>
+            <if test="req.faultDescription != null and req.faultDescription != ''">
+                 and t1.fault_description like concat('%', #{req.faultDescription}, '%')
+            </if>
+            <if test="req.reportTime != null and req.reportTime != ''">
+                and DATE_FORMAT(t1.report_time, '%Y-%m-%d') = #{req.reportTime}
+            </if>
+            <if test="req.status != null and req.status != ''">
+                 and t1.status like concat('%', #{req.status}, '%')
+            </if>
+            <if test="req.processResult != null and req.processResult != ''">
+                 and t1.process_result like concat('%', #{req.processResult}, '%')
+            </if>
+        </where>
+    </select>
+</mapper>

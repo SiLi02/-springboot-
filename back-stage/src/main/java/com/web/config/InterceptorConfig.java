@@ -1,0 +1,60 @@
+package com.web.config;
+
+
+import com.web.interceptor.LoginInterceptor;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.util.ResourceUtils;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurationSupport;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+
+@Configuration
+public class InterceptorConfig extends WebMvcConfigurationSupport{
+	
+	@Bean
+    public LoginInterceptor getLoginInterceptor() {
+        return new LoginInterceptor();
+    }
+	
+	@Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(getLoginInterceptor()).addPathPatterns("/**").excludePathPatterns("/static/**").excludePathPatterns("/upload/**")
+				.excludePathPatterns("/assets/**").excludePathPatterns("/img/**").excludePathPatterns("/front/**").excludePathPatterns("/public/**");
+        super.addInterceptors(registry);
+	}
+	
+	/**
+	 * springboot 2.0配置WebMvcConfigurationSupport之后，会导致默认配置被覆盖，要访问静态资源需要重写addResourceHandlers方法
+	 */
+	@Override
+	public void addResourceHandlers(ResourceHandlerRegistry registry) {
+		registry.addResourceHandler("/**")
+				.addResourceLocations("classpath:/resources/")
+				.addResourceLocations("classpath:/static/")
+				.addResourceLocations("classpath:/admin/")
+				.addResourceLocations("classpath:/img/")
+				.addResourceLocations("classpath:/client/")
+				.addResourceLocations("classpath:/public/")
+				.addResourceLocations("classpath:/dist/");
+
+	File path = null;
+		try {
+			path = new File(ResourceUtils.getURL("classpath:static").getPath()
+			);
+		} catch (FileNotFoundException e) {
+			throw new RuntimeException(e);
+		}
+		if (!path.exists()) {
+			path = new File("");
+		}
+		File upload = new File(path.getAbsolutePath().replace("\\target\\classes\\static",""), "/src/main/resources/static/upload/");
+		registry.addResourceHandler("/upload/**")
+				.addResourceLocations("file:" + upload + '/');
+
+		super.addResourceHandlers(registry);
+	}
+}

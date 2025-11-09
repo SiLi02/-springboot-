@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.web.mapper.ChargingPileMapper">
+
+
+    <select id="selectRespList" resultType="com.web.domain.Resp.ChargingPileResp">
+        select
+            t1.`id`,
+            t1.`pile_code`,
+            t1.`voltage`,
+            t1.`curren`,
+            t1.`power`,
+            t1.`status`,
+            t1.`location`,
+            t1.`create_time`,
+            t1.`update_time`
+        from charging_pile t1
+         <where>
+            <if test="req.pileCode != null and req.pileCode != ''">
+                 and t1.pile_code like concat('%', #{req.pileCode}, '%')
+            </if>
+            <if test="req.voltage != null and req.voltage != ''">
+                 and t1.voltage like concat('%', #{req.voltage}, '%')
+            </if>
+            <if test="req.curren != null and req.curren != ''">
+                 and t1.curren like concat('%', #{req.curren}, '%')
+            </if>
+            <if test="req.power != null and req.power != ''">
+                 and t1.power like concat('%', #{req.power}, '%')
+            </if>
+            <if test="req.status != null and req.status != ''">
+                 and t1.status like concat('%', #{req.status}, '%')
+            </if>
+            <if test="req.location != null and req.location != ''">
+                 and t1.location like concat('%', #{req.location}, '%')
+            </if>
+        </where>
+    </select>
+
+
+</mapper>

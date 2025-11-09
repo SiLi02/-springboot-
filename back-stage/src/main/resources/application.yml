@@ -1,0 +1,29 @@
+server:
+  port: 9999
+  servlet:
+    context-path: /springbootS6YiS6
+
+# jar包图片上传存放路径
+file:
+  upload-dir: D:\\Files\\devTest\\img
+
+spring:
+  datasource:
+    driverClassName: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/springbootS6YiS6?useUnicode=true&characterEncoding=utf-8&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8
+    username: root
+    password: root
+  servlet:
+    multipart:
+      max-file-size: 300MB
+      max-request-size: 300MB
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+  type-aliases-package: com.web.domain
+  mapper-locations: classpath*:mapper/*.xml

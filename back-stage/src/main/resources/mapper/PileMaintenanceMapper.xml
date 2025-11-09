@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.web.mapper.PileMaintenanceMapper">
+
+
+    <select id="selectRespList" resultType="com.web.domain.Resp.PileMaintenanceResp">
+        select
+            t1.`id`,
+            t1.`pile_id`,
+            t1.`maintainer`,
+            t1.`maintenance_time`,
+            t1.`maintenance_content`,
+            t1.`next_maintenance_date`
+        from pile_maintenance t1
+         <where>
+            <if test="req.pileId != null">
+                and t1.pile_id = #{req.pileId}
+            </if>
+            <if test="req.maintainer != null and req.maintainer != ''">
+                 and t1.maintainer like concat('%', #{req.maintainer}, '%')
+            </if>
+            <if test="req.maintenanceContent != null and req.maintenanceContent != ''">
+                 and t1.maintenance_content like concat('%', #{req.maintenanceContent}, '%')
+            </if>
+        </where>
+    </select>
+</mapper>
